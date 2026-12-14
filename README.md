@@ -197,28 +197,6 @@ Run the tests in the installed environment:
 
 On macOS/Linux, replace `.\venv\Scripts\python.exe` with `./venv/bin/python`.
 
-## Suggested hackathon demonstration (4.5 minutes)
-
-| Speaker | Time | Demonstration |
-| --- | --- | --- |
-| Member 1 | 90 seconds | Introduce BB84; choose photon orientations, send, let Bob measure randomly and demonstrate sifting. |
-| Member 2 | 90 seconds | Enable Eve, show state collapse, compare larger QBER experiments and open Detection. |
-| Member 3 | 90 seconds | Demonstrate network rerouting, show the saved BB84 measurements in Analytics and conclude. |
-
-Run a larger comparison before presenting so real measured data is available even if a short message has zero errors or the live batch takes time.
-
-## Alignment with the evaluation rubric
-
-| Criterion | Weight | Project evidence |
-| --- | ---: | --- |
-| Quantum Technical Accuracy | 25 | Qiskit measurement, basis transformations, statevectors, phase, QBER and explicit noise model |
-| Visual Clarity & Storytelling | 25 | Polarization animation, consistent colours, state-collapse replay and clear routing graph |
-| Interactivity & Hands-on Learning | 25 | Manual photon sequence, random/manual Bob bases, Eve toggle, playback, attack/noise controls and quizzes |
-| Pedagogical Impact & Accessibility | 15 | Stepwise experiments, explanations, healthcare scenario and optional advanced detail |
-| Technical Execution & Polish | 10 | Modular code, session-local shared data, CSV export and automated tests |
-
-These are rubric weights and implementation evidence, not awarded scores.
-
 ## Limitations and future scope
 
 This application is a classical simulation of quantum circuits, not physical quantum communication. QBER cannot uniquely distinguish interception from noise. The threshold and minimum sample rule are illustrative rather than a rigorous finite-key security proof. The network assumes trusted relays. The project does not implement authenticated classical communication, error correction, privacy amplification or actual encrypted patient-data transmission. Reusing a manually selected sequence is for education only.
