@@ -1,0 +1,6 @@
+qiskit
+qiskit-aer
+streamlit
+networkx
+plotly
+pandas

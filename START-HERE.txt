@@ -1,0 +1,15 @@
+Q-Net Guardian / Minimal dashboard
+
+1. Stop Streamlit with Ctrl+C. Back up your existing project.
+2. Copy dashboard.py into your existing project folder. The other Python files
+   are the previously provided compatible backend; copy them if missing or
+   incompatible. The .streamlit folder is optional when using the command below.
+3. In VS Code PowerShell, open your project folder and run:
+   .\venv\Scripts\python.exe -m streamlit run dashboard.py --theme.base dark --theme.backgroundColor '#101318' --theme.secondaryBackgroundColor '#191f29' --theme.primaryColor '#60a5fa'
+4. Open http://localhost:8501.
+5. For dependencies if missing:
+   .\venv\Scripts\python.exe -m pip install -r requirements-qnet.txt
+6. Test routing: .\venv\Scripts\python.exe test_integration.py
+
+Four modes are rendered independently. Results are saved in session state.
+All actual quantum experiments use the local Qiskit Aer simulator.

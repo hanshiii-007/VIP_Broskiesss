@@ -1,0 +1,76 @@
+Q-Net Guardian — old design, Track 3 upgrade
+
+1. Stop Streamlit (Ctrl+C). Back up your project folder.
+2. Extract all ZIP contents into the project folder containing venv. Replace matching files. This package includes the compatible integrated backend. Keep venv and .git intact.
+3. From that folder run:
+   .\venv\Scripts\python.exe -m streamlit run dashboard.py
+   If the venv is elsewhere, use its Python executable instead.
+4. Open http://localhost:8501. No new dependencies beyond the existing setup.
+
+Rubric walkthrough:
+- Accuracy: BB84 uses Qiskit measurement, correct statevectors, phase, and basis
+  projection. Batch QBER uses sampled sifted bits; noise is a classical independent
+  bit flip after measurement. The single-photon controlled Eve basis is for
+  exploration; the QBER comparison uses independently random bases.
+- Visual clarity: original navigation, two-column layout, background and graphs.
+  Blue Z and violet X polarization; red Eve; labeled preparation, collapse, resend
+  and measurement. Animation is a schematic replay, not an optical simulation.
+- Interaction: select bit/bases, toggle Eve, random or controlled Eve basis,
+  pause/replay/next step, compare batch QBER, vary batch noise and answer a quiz.
+- Learning: optional statevector and phase explanations, key-sifting records,
+  expected and observed QBER, noise caveat and hospital routing scenario.
+- Execution: Python syntax checked; browser controls tested in Chromium;
+  eight synthetic routing tests passed. Full Streamlit/Qiskit execution was not
+  tested in the build environment because the dependencies were unavailable.
+
+Demo: send |+> with Bob X and Eve OFF. Enable Eve, select Z and send again.
+Pause or use Next step to inspect state collapse. Compare Eve OFF / ON (2,000
+random photons per mode). The ideal zero-noise averages are 0% and 25%; actual
+values vary. Open batch key sifting and vary noise; noise alone may raise QBER.
+Network: 100% primary attack and 0% backup generally reroutes; both 100% generally
+blocks. The 11% threshold is illustrative, not a security proof. No physical
+photons, authenticated QKD, error correction, privacy amplification or guaranteed
+secret key. Trusted relays assumed.
+
+NEW: Build a message (default BB84 experiment)
+- Select 4, 6, 8, 10 or 12 photon orientations as Hospital (Alice).
+- Send; the Alice controls disappear and Bob sees only the photon count.
+- Click Let Bob measure randomly for independent random bases. Manual selection
+  is available in the optional learning expander. After sifting, Resend same
+  sequence prepares fresh photons and chooses new random bases.
+- Compare bases publicly to mark retained and discarded positions.
+- Example: Alice ||--, Eve OFF, Bob manual × + × + gives retained | − (10).
+  Bob's incompatible-basis results are random; retained positions are 2 and 4.
+- Optional reveal discloses the whole short sequence for teaching, not security.
+- Single photon & QBER restores the original animation and batch experiments.
+- Eve Mode update: enable before Send; Bob measures without knowing Eve. After
+  Compare bases publicly, the teacher view shows actual interception counts,
+  Eve's bases and resent orientations. Reveal Alice's bits to see retained
+  errors and replay a recorded interception. Resend with Eve ON/OFF switches
+  the attack for a fresh experiment; random Bob remains the default.
+- Optional larger QBER comparison uses two independent 2,000-photon standard
+  BB84 batches, not the manually entered short message. Expected 0% / 25%.
+  The short sample may legitimately have zero errors even with Eve ON.
+- Tests: python -m unittest test_sequence test_integration -v
+- No new dependencies. 17 fixture tests passed; three real Qiskit tests skipped
+  because Qiskit is unavailable in the build environment. Streamlit UI still
+  requires local verification. Original dashboard and routing backend unchanged.
+
+NEW: Shared BB84 data update (supersedes previous Detection/Analytics instructions)
+- Build a message: after Bob measures, click Compare bases & calculate QBER.
+  All retained bits are disclosed for this tiny teaching sample. No key is secure.
+  QBER and the warning appear automatically; Eve's actual activity is a separate
+  optional teacher view. The warning is driven only by observed errors.
+- Detection now reads the same saved BB84 run, latest first; select older runs
+  if needed. Analytics plots only recorded QBER points, by run or configured
+  interception rate, and offers CSV and sifting counts. No automatic benchmark.
+- Single photons are logged but have no QBER estimate. No matching bases means
+  no estimate, not 0%. Larger QBER comparisons and configurable batches in
+  Single photon & QBER also feed the same history. The Network remains separate.
+- 11% threshold and 100 tested bits are the existing illustrative policy. Short
+  messages can suggest disturbance but are too small for a security decision.
+- History is session-local; export CSV before refresh/restart. New sequence
+  resets only the message controls, not the history.
+- Tests: python -m unittest test_history test_sequence test_integration -v
+  Shared-history, sequence and routing fixture tests passed; actual Qiskit tests
+  skipped because Qiskit unavailable. Full Streamlit runtime not verified here.
